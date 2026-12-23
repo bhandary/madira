@@ -7,7 +7,9 @@ export type FormatMoneyOptions = {
 };
 
 function currencyCode(currency: unknown): string {
-  return typeof currency === "string" && /^[A-Z]{3}$/.test(currency) ? currency : "USD";
+  if (typeof currency !== "string") return "USD";
+  const code = currency.trim().toUpperCase();
+  return /^[A-Z]{3}$/.test(code) ? code : "USD";
 }
 
 function majorUnits(minorUnits: unknown): number {
@@ -16,7 +18,8 @@ function majorUnits(minorUnits: unknown): number {
 
 /**
  * Format integer minor units (cents) as a currency string.
- * Invalid or missing currency codes fall back to USD. Nullish amounts format as zero.
+ * Currency codes are trimmed and uppercased; invalid or missing codes fall back to USD.
+ * Nullish amounts format as zero.
  * Optional `options` preserve the fraction-digit and locale choices of the former local helpers.
  */
 export function formatMoney(minorUnits: unknown, currency?: unknown, options?: FormatMoneyOptions): string {

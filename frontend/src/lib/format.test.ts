@@ -44,7 +44,7 @@ function surfaceMoney(n: unknown, currency?: unknown) {
 describe("formatMoney", () => {
   it("matches the default two-decimal helpers", () => {
     assert.equal(formatMoney(1250, "USD"), dishMoney(1250, "USD"));
-    assert.equal(formatMoney(1250, "eur"), dishMoney(1250, "eur"));
+    assert.equal(formatMoney(1250, "EUR"), dishMoney(1250, "EUR"));
     assert.equal(formatMoney(0, "USD"), dishMoney(0, "USD"));
   });
 
@@ -67,5 +67,16 @@ describe("formatMoney", () => {
     assert.equal(formatMoney(0, "USD", usd), usdMoney(0));
     assert.equal(formatMoney(1999, "EUR", usd), cellarMoney(1999, "EUR"));
     assert.equal(formatMoney(1999), auditorMoney(1999));
+  });
+
+  it("normalizes lowercase currency codes and falls back for empty or invalid values", () => {
+    const usd = { locale: "en-US" };
+    assert.equal(formatMoney(1250, "eur"), formatMoney(1250, "EUR"));
+    assert.equal(formatMoney(1999, "eur", usd), cellarMoney(1999, "EUR"));
+    assert.equal(formatMoney(1250, " eur "), formatMoney(1250, "EUR"));
+    assert.equal(formatMoney(1250, ""), formatMoney(1250, "USD"));
+    assert.equal(formatMoney(1250, "nope"), formatMoney(1250, "USD"));
+    assert.equal(formatMoney(1250, undefined), formatMoney(1250, "USD"));
+    assert.equal(formatMoney(Number.NaN, "USD"), formatMoney(0, "USD"));
   });
 });
