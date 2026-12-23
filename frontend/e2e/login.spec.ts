@@ -58,7 +58,7 @@ test("login page renders configured, unconfigured, and a safe error", async ({ p
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/login");
-  await expect(page.getByRole("heading", { level: 1, name: "Sign in" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Madira" })).toBeVisible();
   await expect(page.getByTestId("mode-banner")).not.toContainText("connecting");
   const button = page.getByTestId("google-sign-in");
   await expect(button).toBeVisible();

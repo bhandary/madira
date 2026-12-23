@@ -23,7 +23,7 @@ Preconditions:
 - No `madira_session` cookie.
 
 - **Config.** `curl -sS -D- http://127.0.0.1:8123/auth/config` is 200 and `{"configured":false}`. `curl -sS http://127.0.0.1:8123/auth/me` is `{"user":null}`.
-- **Notice.** Open `/login`. The heading is `Sign in`. Wait until `[data-testid=login-unconfigured]` is visible. Its text is `Google sign-in isn't configured. Set GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, MADIRA_AUTH_SECRET, and MADIRA_PUBLIC_URL on the backend, then restart it.` `[data-testid=google-sign-in]` has count 0. The sidebar `[data-testid=sign-in-link]` still reads `Sign in`.
+- **Notice.** Open `/login`. The heading is `Madira`. Wait until `[data-testid=login-unconfigured]` is visible. Its text is `Google sign-in isn't configured. Set GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, MADIRA_AUTH_SECRET, and MADIRA_PUBLIC_URL on the backend, then restart it.` `[data-testid=google-sign-in]` has count 0. The sidebar `[data-testid=sign-in-link]` still reads `Sign in`.
 - **Start URL.** `curl -sS -D- -o /dev/null http://127.0.0.1:8123/auth/google` is `302` and `Location: /login?error=not_configured`. Open `http://127.0.0.1:3000/madira-api/auth/google`. The browser lands on `http://127.0.0.1:3000/login?error=not_configured`. `[data-testid=login-error]` is `Google sign-in isn't configured.` The unconfigured notice is still there.
 - **Known error.** Open `/login?error=state`. `[data-testid=login-error]` is `That sign-in attempt expired. Try again.`
 - **Rejected query.** Open `/login?error=%3Cscript%3Ealert(1)%3C/script%3E`. `[data-testid=login-page]` does not contain `<script>`. `[data-testid=login-error]` is `Sign-in failed. Try again.`

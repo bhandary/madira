@@ -16,7 +16,7 @@ const routes = [
   ["/usage", "Usage"],
   ["/records", "Records"],
   ["/settings", "Settings"],
-  ["/login", "Sign in"],
+  ["/login", "Madira"],
 ] as const;
 
 for (const viewport of [
