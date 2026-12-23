@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ApiError, confirmMenu, updateDishField, type MenuDish, type MenuReview } from "@/lib/api";
+import { formatMoney } from "@/lib/format";
 
 const LABELS: Record<string, string> = {
   name: "Name",
@@ -23,13 +24,8 @@ function message(err: unknown, fallback: string) {
   return fallback;
 }
 
-function money(minor: number, currency: string) {
-  const code = /^[A-Z]{3}$/.test(currency) ? currency : "USD";
-  return (minor / 100).toLocaleString(undefined, { style: "currency", currency: code });
-}
-
 function shown(dish: MenuDish, field: string) {
-  if (field === "price") return money(dish.price, dish.currency);
+  if (field === "price") return formatMoney(dish.price, dish.currency);
   if (field === "allergens") return dish.allergens.join(", ") || "None";
   const value = dish[field as keyof MenuDish];
   if (value === "" || value === null || value === undefined) return "—";
@@ -138,7 +134,7 @@ function DishCard({
         )}
       </div>
       <p className="mt-1 text-sm text-muted">
-        {dish.course || "Course"} · {money(dish.price, dish.currency)}
+        {dish.course || "Course"} · {formatMoney(dish.price, dish.currency)}
       </p>
       <div className="mt-3 grid gap-3">
         {Object.keys(LABELS).map((field) => {

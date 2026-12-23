@@ -1,13 +1,10 @@
 "use client";
 
 import type { AuditorTableData } from "@/a2ui/auditorTableSchema";
-
-function money(cents: number) {
-  return (cents / 100).toLocaleString(undefined, { style: "currency", currency: "USD" });
-}
+import { formatMoney } from "@/lib/format";
 
 function cellText(value: string | number, type: string) {
-  if (type === "money" && typeof value === "number") return money(value);
+  if (type === "money" && typeof value === "number") return formatMoney(value);
   return String(value);
 }
 

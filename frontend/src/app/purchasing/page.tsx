@@ -19,12 +19,9 @@ import {
   type PurchaseOrderRow,
   type SupplierRow,
 } from "@/lib/api";
+import { formatMoney } from "@/lib/format";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-
-function money(cents: number) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format((cents || 0) / 100);
-}
 
 function nextDelivery(days: string[], lead: number) {
   const start = new Date();
@@ -219,7 +216,7 @@ export default function PurchasingPage() {
               <p className="mt-1 text-sm text-muted">
                 <span data-testid="supplier-case-size">Case {supplier.default_case_size}</span>
                 {" · "}
-                <span data-testid="supplier-minimum">{money(supplier.order_minimum_cents)} minimum</span>
+                <span data-testid="supplier-minimum">{formatMoney(supplier.order_minimum_cents, "USD", { locale: "en-US" })} minimum</span>
                 {" · "}
                 <span data-testid="supplier-delivery-days">{supplier.delivery_days.join(", ") || "any day"}</span>
               </p>
@@ -396,10 +393,10 @@ export default function PurchasingPage() {
             {preview.cases === 1 ? "1 case" : `${preview.cases} cases`} of {preview.caseSize}
           </p>
           <p className="text-sm" data-testid="draft-quantity">
-            {preview.quantity} bottles · {money(preview.subtotal)}
+            {preview.quantity} bottles · {formatMoney(preview.subtotal, "USD", { locale: "en-US" })}
           </p>
           <p className="text-sm" data-testid="draft-minimum">
-            {preview.met ? "Minimum met" : `Minimum not met · short ${money(preview.shortfall)}`}
+            {preview.met ? "Minimum met" : `Minimum not met · short ${formatMoney(preview.shortfall, "USD", { locale: "en-US" })}`}
           </p>
           <p className="text-sm" data-testid="draft-delivery">
             Next delivery {preview.delivery}
@@ -435,7 +432,7 @@ export default function PurchasingPage() {
                 </span>
               </span>
               <span className="mt-1 block break-words text-sm text-muted">
-                {order.supplier} · {money(order.subtotal_cents)}
+                {order.supplier} · {formatMoney(order.subtotal_cents, "USD", { locale: "en-US" })}
               </span>
             </button>
           ))}
@@ -468,7 +465,7 @@ export default function PurchasingPage() {
                 <li key={line.id} className="px-3 py-2 text-sm">
                   <span className="font-mono">{line.sku}</span> {line.product_name || line.name}
                   <span className="mt-1 block text-muted">
-                    {line.cases_ordered} cases · {line.quantity_ordered} bottles · {money(line.line_total_cents)}
+                    {line.cases_ordered} cases · {line.quantity_ordered} bottles · {formatMoney(line.line_total_cents, "USD", { locale: "en-US" })}
                   </span>
                 </li>
               ))}
@@ -575,7 +572,7 @@ export default function PurchasingPage() {
                     <ul className="mt-2 space-y-1 text-sm">
                       {invoice.extracted_lines.map((line) => (
                         <li key={`${line.sku}-${line.po_line_id || ""}`} className="break-words">
-                          <span className="font-mono">{line.sku}</span> · {line.quantity} @ {money(line.unit_cost_cents)}
+                          <span className="font-mono">{line.sku}</span> · {line.quantity} @ {formatMoney(line.unit_cost_cents, "USD", { locale: "en-US" })}
                         </li>
                       ))}
                     </ul>

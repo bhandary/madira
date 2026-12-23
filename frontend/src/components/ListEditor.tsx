@@ -23,11 +23,7 @@ import {
   type ListDiff,
   type ListVersionRecord,
 } from "@/lib/api";
-
-function money(minor: number, currency: string) {
-  const code = /^[A-Z]{3}$/.test(currency) ? currency : "USD";
-  return (minor / 100).toLocaleString(undefined, { style: "currency", currency: code });
-}
+import { formatMoney } from "@/lib/format";
 
 function asEditor(props: {
   listId: unknown;
@@ -178,8 +174,8 @@ export function ListEditor(props: {
                 {item.margin_pct != null ? ` · ${item.margin_pct}% margin` : ""}
               </div>
               <div className="mt-1 text-sm text-ink">
-                Bottle {item.bottle_price ? money(item.bottle_price, item.currency || currency) : "—"} · Glass{" "}
-                {item.pour_price ? money(item.pour_price, item.currency || currency) : "—"}
+                Bottle {item.bottle_price ? formatMoney(item.bottle_price, item.currency || currency) : "—"} · Glass{" "}
+                {item.pour_price ? formatMoney(item.pour_price, item.currency || currency) : "—"}
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
                 <button

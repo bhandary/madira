@@ -6,11 +6,7 @@ import { CoverageGrid } from "@/components/CoverageGrid";
 import { ListEditor } from "@/components/ListEditor";
 import { ListImport } from "@/components/ListImport";
 import { ApiError, curateList, getLists, type BeverageListDetail, type HealthFlag } from "@/lib/api";
-
-function money(minor: number, currency: string) {
-  const code = /^[A-Z]{3}$/.test(currency) ? currency : "USD";
-  return (minor / 100).toLocaleString(undefined, { style: "currency", currency: code });
-}
+import { formatMoney } from "@/lib/format";
 
 function flagLabel(flag: HealthFlag) {
   return {
@@ -183,7 +179,7 @@ export default function ListPage() {
       {selected && (
         <div className="mt-4 grid min-w-0 gap-4">
           <div className="panel p-3 text-sm" data-testid="list-spend">
-            Spent {money(selected.spent, selected.currency)} of {money(selected.budget, selected.currency)}
+            Spent {formatMoney(selected.spent, selected.currency)} of {formatMoney(selected.budget, selected.currency)}
             {selected.capacity_bottles != null ? ` · ${selected.bottles} of ${selected.capacity_bottles} bottles` : ""}
           </div>
           <ListEditor

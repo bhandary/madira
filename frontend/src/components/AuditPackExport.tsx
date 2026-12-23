@@ -2,15 +2,12 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { auditPackExportPath, previewAuditPack, type AuditPackPreview } from "@/lib/api";
+import { formatMoney } from "@/lib/format";
 
 function iso(offsetDays: number) {
   const day = new Date();
   day.setUTCDate(day.getUTCDate() + offsetDays);
   return day.toISOString().slice(0, 10);
-}
-
-function money(cents: number) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format((cents || 0) / 100);
 }
 
 export function AuditPackExport() {
@@ -109,8 +106,8 @@ export function AuditPackExport() {
           <article className="panel min-w-0 p-3" data-testid="audit-pack-valuation">
             <p className="kicker">Valuation</p>
             <p className="mt-1 break-words text-sm">
-              {valuation.start_bottles} bottles · {money(valuation.start_value_cents)} → {valuation.end_bottles} bottles ·{" "}
-              {money(valuation.end_value_cents)}
+              {valuation.start_bottles} bottles · {formatMoney(valuation.start_value_cents, "USD", { locale: "en-US" })} → {valuation.end_bottles} bottles ·{" "}
+              {formatMoney(valuation.end_value_cents, "USD", { locale: "en-US" })}
             </p>
           </article>
           <article className="panel min-w-0 p-3" data-testid="audit-pack-purchases">
@@ -118,7 +115,7 @@ export function AuditPackExport() {
             <ul className="mt-1 space-y-1">
               {preview.purchases_by_supplier.map((row) => (
                 <li key={row.supplier} className="break-words text-sm">
-                  {row.supplier}: {row.po_count} POs · {row.invoice_count} invoices · {money(row.total_invoiced_cents)}
+                  {row.supplier}: {row.po_count} POs · {row.invoice_count} invoices · {formatMoney(row.total_invoiced_cents, "USD", { locale: "en-US" })}
                 </li>
               ))}
               {preview.purchases_by_supplier.length === 0 ? <li className="text-sm text-muted">No purchases in this window.</li> : null}
@@ -134,12 +131,12 @@ export function AuditPackExport() {
           <article className="panel min-w-0 p-3" data-testid="audit-pack-variance">
             <p className="kicker">Variance and shrinkage</p>
             <p className="mt-1 text-sm">
-              {preview.variance_and_shrinkage.quantity_delta} bottles · {money(preview.variance_and_shrinkage.cost_impact_cents)}
+              {preview.variance_and_shrinkage.quantity_delta} bottles · {formatMoney(preview.variance_and_shrinkage.cost_impact_cents, "USD", { locale: "en-US" })}
             </p>
           </article>
           <article className="panel min-w-0 p-3" data-testid="audit-pack-waste">
             <p className="kicker">Comps, breakage and waste</p>
-            <p className="mt-1 text-sm">{money(preview.comp_breakage_waste.cost_impact_cents)}</p>
+            <p className="mt-1 text-sm">{formatMoney(preview.comp_breakage_waste.cost_impact_cents, "USD", { locale: "en-US" })}</p>
           </article>
           <article className="panel min-w-0 p-3" data-testid="audit-pack-retention">
             <p className="kicker">Retention</p>

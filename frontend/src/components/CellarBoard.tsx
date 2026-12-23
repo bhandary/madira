@@ -16,6 +16,7 @@ import {
   type StockItem,
   type StockMovementRow,
 } from "@/lib/api";
+import { formatMoney } from "@/lib/format";
 
 const KINDS = [
   ["cellar", "Cellar"],
@@ -42,10 +43,6 @@ function formatQty(value: number) {
   const rounded = Math.round(value * 100) / 100;
   if (Number.isInteger(rounded)) return String(rounded);
   return rounded.toFixed(2).replace(/0$/, "");
-}
-
-function money(cents: number, currency = "USD") {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency }).format((cents || 0) / 100);
 }
 
 function signedQuantity(movementType: string, raw: number) {
@@ -456,7 +453,7 @@ export function CellarBoard({
                 </div>
                 <p className="mt-2 text-xs text-muted">
                   Par <span data-testid="sku-par">{item.par}</span> · 30-day depletion {formatQty(item.depletion_30d)} ·{" "}
-                  {money(item.valuation_cents, item.currency)}
+                  {formatMoney(item.valuation_cents, item.currency, { locale: "en-US" })}
                 </p>
               </article>
             ))}

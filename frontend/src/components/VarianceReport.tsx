@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { formatCount } from "@/components/CountSheet";
+import { formatMoney } from "@/lib/format";
 
 export type VarianceLine = {
   sku: string;
@@ -31,10 +32,6 @@ export type VarianceReportData = {
   lines: VarianceLine[];
   conflicts: CountConflict[];
 };
-
-function money(cents: number) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format((cents || 0) / 100);
-}
 
 function asReport(value: unknown): VarianceReportData | null {
   if (!value || typeof value !== "object") return null;
@@ -147,7 +144,7 @@ export function VarianceReport({
               </div>
               <div>
                 <dt className="text-muted">Dollar impact</dt>
-                <dd>{line.variance_value_cents == null ? "—" : money(line.variance_value_cents)}</dd>
+                <dd>{line.variance_value_cents == null ? "—" : formatMoney(line.variance_value_cents, "USD", { locale: "en-US" })}</dd>
               </div>
             </dl>
           </li>
