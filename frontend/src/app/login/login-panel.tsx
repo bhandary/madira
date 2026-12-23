@@ -17,7 +17,7 @@ const ERRORS: Record<string, string> = {
 
 function GoogleMark() {
   return (
-    <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
       <path
         fill="#4285F4"
         d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"
@@ -61,14 +61,14 @@ export function LoginPanel({ error }: { error: string }) {
   const waiting = user === undefined || (user === null && configured === null && !unreachable);
 
   return (
-    <div className="mt-6 space-y-4">
+    <div className="mt-8 space-y-4">
       {message ? (
         <p className="banner-error" role="alert" data-testid="login-error">
           {message}
         </p>
       ) : null}
       {user ? (
-        <div className="panel px-3 py-2">
+        <div>
           <AccountMenu user={user} onSignOut={() => void signOut()} />
           <p className="px-1 pb-2 text-sm">
             <Link href="/" className="text-link inline-flex items-center">
@@ -85,19 +85,23 @@ export function LoginPanel({ error }: { error: string }) {
           Couldn&apos;t reach the sign-in service.
         </p>
       ) : configured ? (
-        <div className="panel p-4">
-          <a href="/madira-api/auth/google" className="btn btn-secondary w-full" data-testid="google-sign-in">
-            <GoogleMark />
-            Continue with Google
-            <HoverArrow />
-          </a>
-        </div>
+        <a
+          href="/madira-api/auth/google"
+          className="flex h-12 w-full items-center justify-center gap-3 rounded-full bg-white text-sm font-medium text-stone-800 shadow-sm ring-1 ring-black/10 transition hover:bg-stone-50 hover:shadow-md hover:ring-black/20 focus-visible:bg-stone-50"
+          data-testid="google-sign-in"
+        >
+          <GoogleMark />
+          Continue with Google
+        </a>
       ) : (
-        <p className="panel px-3 py-3 text-sm leading-6 text-muted" data-testid="login-unconfigured">
+        <p className="text-sm leading-6 text-muted" data-testid="login-unconfigured">
           Google sign-in isn&apos;t configured. Set GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, MADIRA_AUTH_SECRET, and
           MADIRA_PUBLIC_URL on the backend, then restart it.
         </p>
       )}
+      <p className="text-xs leading-5 text-subdued">
+        Google is asked only for OpenID, email, and profile. Madira does not read Gmail.
+      </p>
     </div>
   );
 }
