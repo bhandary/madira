@@ -36,11 +36,6 @@ def vector_column_ready(session: Session) -> bool:
     return _vector_ready
 
 
-def reset_vector_cache() -> None:
-    global _vector_ready
-    _vector_ready = None
-
-
 def vector_literal(values: list[float]) -> str:
     return "[" + ",".join(f"{float(value):.8f}" for value in values) + "]"
 
