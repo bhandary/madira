@@ -15,6 +15,14 @@ const interTight = Inter_Tight({
 export const metadata: Metadata = {
   title: "Madira — Maison Madira beverage program",
   description: "Head Sommelier agent for pairings, lists, inventory, training, and supplier tastings.",
+  icons: {
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  appleWebApp: {
+    capable: true,
+    title: "Madira",
+    statusBarStyle: "default",
+  },
 };
 
 const themeBoot = `(function(){try{var d=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
