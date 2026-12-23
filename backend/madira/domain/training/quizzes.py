@@ -46,13 +46,6 @@ def set_clock(fn) -> None:
     _clock = fn
 
 
-def set_reword_completer(fn) -> None:
-    """Tests inject the live reword call. Production leaves this unset."""
-
-    global _reword_override
-    _reword_override = fn
-
-
 def _now() -> datetime:
     if _clock is not None:
         return _clock()

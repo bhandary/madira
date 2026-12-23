@@ -172,9 +172,8 @@ export type {
   ZoneReadingResult,
 } from "./api-types.gen";
 
-export { API, apiFetch, getStatus, ApiError, notifyStatusChanged, notifyTabletChanged, notifyAuthChanged } from "./api/client";
+export { API, getStatus, ApiError, notifyStatusChanged, notifyAuthChanged } from "./api/client";
 export {
-  uploadMenu,
   ingestMenu,
   updateDishField,
   confirmMenu,

@@ -17,14 +17,6 @@ import type {
   ProductList,
 } from "../api-types.gen";
 
-export async function uploadMenu(payload: { text?: string; file?: File }) {
-  const body = new FormData();
-  if (payload.text) body.set("text", payload.text);
-  if (payload.file) body.set("file", payload.file);
-  const res = await apiFetch(`${API}/menus/upload`, { method: "POST", body });
-  return unwrapJob(await readJson(res));
-}
-
 export async function ingestMenu(input: {
   file?: File | null;
   url?: string;
