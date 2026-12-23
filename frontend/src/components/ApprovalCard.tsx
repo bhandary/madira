@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ApiError, decideListVersion, decidePurchaseOrder, decideTastingInvite } from "@/lib/api";
+import { formatMoney } from "@/lib/format";
 
 export type ApprovalPurchaseOrder = {
   id: string;
@@ -40,10 +41,6 @@ export type ApprovalInvite = {
   status?: string;
   chosen_starts_at?: string;
 };
-
-function money(cents: number) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format((cents || 0) / 100);
-}
 
 function ListVersionApproval({
   listVersion,
@@ -169,11 +166,11 @@ function PurchaseOrderApproval({
       </div>
       <p className="mt-1 break-words text-sm text-muted">{purchaseOrder.supplier}</p>
       <p className="mt-2 text-sm">
-        Subtotal {money(subtotal)}
+        Subtotal {formatMoney(subtotal, "USD", { locale: "en-US" })}
         {purchaseOrder.expected_delivery_date ? ` · delivers ${purchaseOrder.expected_delivery_date}` : ""}
       </p>
       <p className="mt-1 text-sm" data-testid="approval-minimum">
-        {met ? "Order minimum met" : `Short ${money(purchaseOrder.shortfall_cents || Math.max(0, minimum - subtotal))}`}
+        {met ? "Order minimum met" : `Short ${formatMoney(purchaseOrder.shortfall_cents || Math.max(0, minimum - subtotal), "USD", { locale: "en-US" })}`}
       </p>
       {decision !== "pending" ? (
         <p className="mt-2 text-sm" data-testid="approval-decision">

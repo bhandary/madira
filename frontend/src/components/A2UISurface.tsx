@@ -24,6 +24,7 @@ import { asCard, asNote, ServiceCard, TastingNoteCard } from "@/components/Tasti
 import { VarianceReport } from "@/components/VarianceReport";
 import { ZoneConditionCard } from "@/components/ZoneConditionCard";
 import type { StorageZone } from "@/lib/api";
+import { formatMoney } from "@/lib/format";
 import type { SupplierOfferCard } from "@/a2ui/supplierOffersSchema";
 import type { PriceHistoryProduct, PricePoint } from "@/a2ui/priceHistorySchema";
 import { sampleCard } from "@/a2ui/sampleCardSchema";
@@ -36,12 +37,6 @@ import { reminderItem, sensorStatusItem } from "@/a2ui/sensorSchema";
 import { ReminderListView, SensorStatusView } from "@/components/SensorViews";
 import { auditorTable } from "@/a2ui/auditorTableSchema";
 import { AuditorTableView } from "@/components/AuditorTable";
-
-function money(n: unknown, currency?: unknown) {
-  const code = typeof currency === "string" && /^[A-Z]{3}$/.test(currency) ? currency : "USD";
-  const major = Number(n || 0) / 100;
-  return major.toLocaleString(undefined, { style: "currency", currency: code, maximumFractionDigits: 0 });
-}
 
 function Badge({ children, tone = "draft" }: { children: React.ReactNode; tone?: "draft" | "wine" | "ok" | "alert" }) {
   const cls =
@@ -63,7 +58,7 @@ function DishList({ dishes }: { dishes: unknown }) {
         <li key={i} className="px-3 py-2.5">
           <div className="text-sm font-medium">{String(d.name)}</div>
           <div className="text-sm text-muted">
-            {String(d.course)} · {String(d.flavor_profile)} {d.price ? `· ${money(d.price, d.currency)}` : ""}
+            {String(d.course)} · {String(d.flavor_profile)} {d.price ? `· ${formatMoney(d.price, d.currency, { maximumFractionDigits: 0 })}` : ""}
           </div>
         </li>
       ))}
@@ -76,15 +71,15 @@ function ListSummary(props: Record<string, unknown>) {
   const gaps = Array.isArray(props.gaps) ? props.gaps : [];
   return (
     <div className="mb-4 grid gap-2 sm:grid-cols-4" data-testid="list-summary">
-      <Stat label="Budget" value={money(props.budget, props.currency)} />
-      <Stat label="Spent" value={money(props.spent, props.currency)} />
-      <Stat label="Remaining" value={money(props.remaining, props.currency)} />
+      <Stat label="Budget" value={formatMoney(props.budget, props.currency, { maximumFractionDigits: 0 })} />
+      <Stat label="Spent" value={formatMoney(props.spent, props.currency, { maximumFractionDigits: 0 })} />
+      <Stat label="Remaining" value={formatMoney(props.remaining, props.currency, { maximumFractionDigits: 0 })} />
       <Stat label="Target multiple" value={`${props.targetMargin || props.target_margin || ""}x`} />
       <div className="panel p-3 text-sm sm:col-span-4">
         <div className="flex flex-wrap gap-1.5">
           {Object.entries(coverage).map(([k, v]) => (
             <Badge key={k}>
-              {k} {v.count} · {money(v.spend, props.currency)}
+              {k} {v.count} · {formatMoney(v.spend, props.currency, { maximumFractionDigits: 0 })}
             </Badge>
           ))}
         </div>
@@ -127,9 +122,9 @@ function BeverageListTable({ items }: { items: unknown }) {
                 {String(row.region)}
                 <div className="text-xs text-muted">{String(row.style)}</div>
               </td>
-              <td>{money(row.cost, row.currency)}</td>
-              <td>{row.pour_price ? money(row.pour_price, row.currency) : "—"}</td>
-              <td>{row.bottle_price ? money(row.bottle_price, row.currency) : "—"}</td>
+              <td>{formatMoney(row.cost, row.currency, { maximumFractionDigits: 0 })}</td>
+              <td>{row.pour_price ? formatMoney(row.pour_price, row.currency, { maximumFractionDigits: 0 }) : "—"}</td>
+              <td>{row.bottle_price ? formatMoney(row.bottle_price, row.currency, { maximumFractionDigits: 0 }) : "—"}</td>
               <td>{row.margin_pct ? `${row.margin_pct}%` : `${row.pour_multiple || ""}x`}</td>
             </tr>
           ))}
@@ -194,11 +189,11 @@ function PurchaseOrderTable({ orders }: { orders: unknown }) {
             <h3 className="text-sm font-medium">{String(po.supplier)}</h3>
             <Badge>DRAFT · not sent</Badge>
           </div>
-          <div className="mt-1 text-sm text-muted">Total {money(po.total, po.currency)}</div>
+          <div className="mt-1 text-sm text-muted">Total {formatMoney(po.total, po.currency, { maximumFractionDigits: 0 })}</div>
           <ul className="mt-2 space-y-1 text-sm">
             {((po.lines as Record<string, unknown>[]) || []).map((line, i) => (
               <li key={i}>
-                {String(line.sku)} · {String(line.name)} × {String(line.qty)} @ {money(line.unit_cost, line.currency || po.currency)}
+                {String(line.sku)} · {String(line.name)} × {String(line.qty)} @ {formatMoney(line.unit_cost, line.currency || po.currency, { maximumFractionDigits: 0 })}
               </li>
             ))}
           </ul>

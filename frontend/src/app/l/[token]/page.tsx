@@ -3,11 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { ApiError, getPublicList, type PublicList } from "@/lib/api";
-
-function money(minor: number, currency: string) {
-  const code = /^[A-Z]{3}$/.test(currency) ? currency : "USD";
-  return (minor / 100).toLocaleString(undefined, { style: "currency", currency: code });
-}
+import { formatMoney } from "@/lib/format";
 
 export default function PublicListPage() {
   const params = useParams<{ token: string }>();
@@ -77,9 +73,9 @@ export default function PublicListPage() {
                 <p className="text-base">{item.name}</p>
                 {item.detail ? <p className="mt-1 text-sm text-muted" data-testid="public-detail">{item.detail}</p> : null}
                 <p className="mt-1 text-sm" data-testid="public-price">
-                  {item.glass_price_cents ? `Glass ${money(item.glass_price_cents, item.currency)}` : ""}
+                  {item.glass_price_cents ? `Glass ${formatMoney(item.glass_price_cents, item.currency)}` : ""}
                   {item.glass_price_cents && item.bottle_price_cents ? " · " : ""}
-                  {item.bottle_price_cents ? `Bottle ${money(item.bottle_price_cents, item.currency)}` : ""}
+                  {item.bottle_price_cents ? `Bottle ${formatMoney(item.bottle_price_cents, item.currency)}` : ""}
                 </p>
               </li>
             ))}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { pairingDish, type PairingDish, type PairingSlot } from "@/a2ui/pairingGridSchema";
 import { ApiError, pinPairing, rejectPairing, swapPairing } from "@/lib/api";
+import { formatMoney } from "@/lib/format";
 
 const STATUS: Record<string, string> = {
   suggested: "Suggested",
@@ -11,11 +12,6 @@ const STATUS: Record<string, string> = {
   rejected: "Rejected",
   gap: "List gap",
 };
-
-function money(amount: number, currency: string) {
-  const code = /^[A-Z]{3}$/.test(currency) ? currency : "USD";
-  return (amount / 100).toLocaleString(undefined, { style: "currency", currency: code, maximumFractionDigits: 0 });
-}
 
 export function asPairings(menuId: unknown, dishes: unknown): { menuId: string; dishes: PairingDish[] } | null {
   const parsed = pairingDish.array().safeParse(dishes);
@@ -58,7 +54,7 @@ export function PairingGrid({ menuId, dishes: initial }: { menuId: string; dishe
           </div>
           <p className="mt-1 text-sm text-muted">
             Flavor profile: {dish.flavor_profile}
-            {dish.price ? ` · ${money(dish.price, dish.currency)}` : ""}
+            {dish.price ? ` · ${formatMoney(dish.price, dish.currency, { maximumFractionDigits: 0 })}` : ""}
           </p>
           <div className="mt-3 grid gap-2">
             {dish.pairings.map((pairing) => (
@@ -147,8 +143,8 @@ function SlotCard({
       )}
       {!gap && (pairing.glass_price > 0 || pairing.bottle_price > 0) && (
         <div className="mt-2 text-xs text-muted">
-          {pairing.glass_price > 0 ? `Glass ${money(pairing.glass_price, pairing.currency)}` : ""}
-          {pairing.bottle_price > 0 ? `${pairing.glass_price > 0 ? " · " : ""}Bottle ${money(pairing.bottle_price, pairing.currency)}` : ""}
+          {pairing.glass_price > 0 ? `Glass ${formatMoney(pairing.glass_price, pairing.currency, { maximumFractionDigits: 0 })}` : ""}
+          {pairing.bottle_price > 0 ? `${pairing.glass_price > 0 ? " · " : ""}Bottle ${formatMoney(pairing.bottle_price, pairing.currency, { maximumFractionDigits: 0 })}` : ""}
         </div>
       )}
       {!gap && (

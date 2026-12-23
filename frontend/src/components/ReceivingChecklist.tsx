@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { ApiError, acceptReceipt, listBins, stageReceipt, type CellarBin, type InvoiceRecord } from "@/lib/api";
+import { formatMoney } from "@/lib/format";
 
 const FLAG_LABELS: Record<string, string> = {
   short: "Short",
@@ -56,10 +57,6 @@ export type ReceivingReceiptView = {
   discrepancy_summary?: { has_discrepancies?: boolean; cost_delta_cents?: number };
   lines?: ReceivingLineView[];
 };
-
-function money(cents: number) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format((cents || 0) / 100);
-}
 
 function flagLabel(code: string) {
   return FLAG_LABELS[code] || code;
@@ -213,8 +210,8 @@ export function ReceivingChecklist({
               Invoiced {row.invoiced_qty == null ? "—" : row.invoiced_qty}
             </p>
             <p className="mt-1 text-sm">
-              PO {money(orderedCost)}
-              {invoiced != null ? ` · Invoice ${money(invoiced)}` : ""}
+              PO {formatMoney(orderedCost, "USD", { locale: "en-US" })}
+              {invoiced != null ? ` · Invoice ${formatMoney(invoiced, "USD", { locale: "en-US" })}` : ""}
               {row.ordered_vintage ? ` · vintage ${row.ordered_vintage}` : ""}
             </p>
             <div className="mt-3 grid gap-3">
@@ -269,7 +266,7 @@ export function ReceivingChecklist({
             ) : null}
             {flags.includes("price_change") && row.cost_delta_cents ? (
               <p className="mt-2 text-sm" data-testid="cost-delta">
-                Price change {money(row.cost_delta_cents)}
+                Price change {formatMoney(row.cost_delta_cents, "USD", { locale: "en-US" })}
               </p>
             ) : null}
           </article>

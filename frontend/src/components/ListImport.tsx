@@ -3,16 +3,7 @@
 import { useState } from "react";
 import { ProductNotes } from "@/components/TastingNotes";
 import { ApiError, importList, type ListImportItem, type ListImportResult, type ListImportRow } from "@/lib/api";
-
-function money(minor: number, currency: string) {
-  const code = /^[A-Z]{3}$/.test(currency) ? currency : "USD";
-  return (minor / 100).toLocaleString(undefined, {
-    style: "currency",
-    currency: code,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-}
+import { formatMoney } from "@/lib/format";
 
 function statusLabel(row: ListImportRow) {
   if (row.status === "match") return "Matched";
@@ -162,8 +153,8 @@ export function ListImport() {
                       {item.producer ? <div className="text-xs text-muted">{item.producer}</div> : null}
                     </td>
                     <td>{item.vintage || "—"}</td>
-                    <td>{item.pour_price ? money(item.pour_price, imported.currency) : "—"}</td>
-                    <td>{item.bottle_price ? money(item.bottle_price, imported.currency) : "—"}</td>
+                    <td>{item.pour_price ? formatMoney(item.pour_price, imported.currency, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—"}</td>
+                    <td>{item.bottle_price ? formatMoney(item.bottle_price, imported.currency, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—"}</td>
                   </tr>
                 ))}
               </tbody>
