@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter_Tight } from "next/font/google";
+import { Inter_Tight, Instrument_Serif } from "next/font/google";
 import { AppShell } from "@/components/AppShell";
 import { ThemeSync } from "@/components/ThemeSync";
 import { Providers } from "@/app/providers";
@@ -12,6 +12,13 @@ const interTight = Inter_Tight({
   display: "swap",
 });
 
+const instrument = Instrument_Serif({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-instrument",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Madira — Maison Madira beverage program",
   description: "Head Sommelier agent for pairings, lists, inventory, training, and supplier tastings.",
@@ -21,7 +28,7 @@ const themeBoot = `(function(){try{var d=window.matchMedia("(prefers-color-schem
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${interTight.variable} h-full`} suppressHydrationWarning>
+    <html lang="en" className={`${interTight.variable} ${instrument.variable} h-full`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
       </head>
