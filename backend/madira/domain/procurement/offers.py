@@ -99,13 +99,6 @@ class OfferError(Exception):
         self.status = status
 
 
-def set_price_sheet_completer(fn) -> None:
-    """Tests inject a completer. Production leaves this unset."""
-
-    global _completer_override
-    _completer_override = fn
-
-
 def money_label(cents: int, currency: str) -> str:
     minor = int(cents)
     sign = "-" if minor < 0 else ""

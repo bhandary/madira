@@ -718,28 +718,6 @@ def sync(venue_id: uuid.UUID, client=None) -> dict:
             raise
 
 
-def sync_all() -> int:
-    """Sync every venue that has an active register. Returns the number of failures."""
-
-    from madira.db import SessionLocal
-
-    session = SessionLocal()
-    try:
-        rows = list(
-            session.scalars(select(PosConnection).where(PosConnection.status == "active").order_by(PosConnection.id)).all()
-        )
-        venue_ids = [row.venue_id for row in rows]
-    finally:
-        session.close()
-    failures = 0
-    for venue_id in venue_ids:
-        try:
-            sync(venue_id)
-        except (PosError, Rejected, NotFound):
-            failures += 1
-    return failures
-
-
 def unmapped_items(venue_id: uuid.UUID) -> dict:
     with session_scope() as session:
         return {"items": _unmapped(session, venue_id)}

@@ -85,14 +85,3 @@ def margin_percent(multiple: Decimal) -> Decimal:
     if multiple <= 0:
         return Decimal("0.0")
     return ((1 - (Decimal(1) / multiple)) * 100).quantize(_TENTH, rounding=ROUND_HALF_UP)
-
-
-def within_buying_room(spent: int, line: int, budget: int) -> bool:
-    """False when this line would push a list that is already past 60% over 102% of budget.
-
-    Compared in integers: ``(spent + line) / budget > 1.02`` and ``spent / budget > 0.6``.
-    """
-
-    over = (spent + line) * 100 > budget * 102
-    started = spent * 100 > budget * 60
-    return not (over and started)

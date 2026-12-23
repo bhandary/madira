@@ -68,13 +68,6 @@ _NO_SUPPLIER = "This sample has no supplier, so it cannot be added to a purchase
 _PASS_REASON = "A pass needs a reason."
 
 
-def set_phrase_completer(fn) -> None:
-    """Tests inject the rationale writer. Production leaves this unset."""
-
-    global _phrase_override
-    _phrase_override = fn
-
-
 def set_thanks_completer(fn) -> None:
     """Tests inject the thank-you writer. Production leaves this unset."""
 

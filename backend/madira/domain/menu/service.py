@@ -65,15 +65,6 @@ def coerce_parse_text(text: str | None) -> str:
     return SAMPLE_MENU_TEXT
 
 
-def coerce_upload_text(raw: str) -> str:
-    if raw.strip():
-        return raw
-    require_demo("Empty menu text")
-    from madira.agents.demo.fixtures import SAMPLE_MENU_TEXT
-
-    return SAMPLE_MENU_TEXT
-
-
 def _parse_text(text: str, source_name: str) -> dict:
     if demo_posture():
         from madira.agents.demo.fixtures import parse_menu_text
@@ -525,12 +516,6 @@ def menu_key(menu_id: str | uuid.UUID | None) -> uuid.UUID | None:
     return uuid.UUID(str(menu_id))
 
 
-def latest_menu_id(venue_id: uuid.UUID) -> uuid.UUID | None:
-    with session_scope() as session:
-        menu = _latest_confirmed_menu(session, venue_id)
-        return None if menu is None else menu.id
-
-
 def recommend_pairings(venue_id: uuid.UUID, menu_id: str | uuid.UUID | None = "") -> dict:
     """Pair the latest confirmed version from the venue's own list."""
     from madira.domain.pairing.service import recommend
@@ -577,17 +562,6 @@ def _confirmed_version(session: Session, menu: Menu) -> MenuVersion | None:
         )
         .order_by(MenuVersion.number.desc())
     )
-
-
-def _latest_confirmed_menu(session: Session, venue_id: uuid.UUID) -> Menu | None:
-    version = session.scalar(
-        select(MenuVersion)
-        .where(MenuVersion.venue_id == venue_id, MenuVersion.status == "confirmed")
-        .order_by(MenuVersion.confirmed_at.desc(), MenuVersion.number.desc())
-    )
-    if version is None:
-        return None
-    return _owned_menu(session, venue_id, version.menu_id)
 
 
 def _version_dishes(session: Session, version: MenuVersion) -> list[Dish]:

@@ -349,7 +349,7 @@ export const API = "/madira-api";
 
 const MUTATING = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
-export async function apiFetch(input: string, init: RequestInit = {}): Promise<Response> {
+async function apiFetch(input: string, init: RequestInit = {}): Promise<Response> {
   const method = (init.method || "GET").toUpperCase();
   const headers = new Headers(init.headers);
   if (MUTATING.has(method)) {
@@ -371,15 +371,6 @@ export async function getStatus() {
   const res = await apiFetch(`${API}/status`, { cache: "no-store" });
   if (!res.ok) throw new Error("status failed");
   return res.json();
-}
-
-export async function uploadMenu(payload: { text?: string; file?: File }) {
-  const body = new FormData();
-  if (payload.text) body.set("text", payload.text);
-  if (payload.file) body.set("file", payload.file);
-  const res = await apiFetch(`${API}/menus/upload`, { method: "POST", body });
-  if (!res.ok) throw new Error(await res.text());
-  return unwrapJob(await res.json());
 }
 
 export async function ingestMenu(input: {
@@ -1196,7 +1187,7 @@ export function notifyStatusChanged() {
   }
 }
 
-export function notifyTabletChanged() {
+function notifyTabletChanged() {
   if (typeof window !== "undefined") {
     window.dispatchEvent(new Event("madira-tablet"));
   }
